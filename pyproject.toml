@@ -4,6 +4,81 @@
 [build-system]
 requires = ["setuptools>=68.2,<83", "wheel"]
 
+# START-MARKER-MANUAL-CONFIG
+# Anything from here until END-MARKER-MANUAL-CONFIG
+# will be kept by plone.meta
+
+[project]
+name = "collective.upgrade"
+version = "3.0.1.dev0"
+description = "CMF portal upgrade helpers"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Plone",
+    "Framework :: Plone :: 6.2",
+    "Framework :: Plone :: Addon",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+license = "GPL-2.0-only"
+dynamic = ["readme"]
+requires-python = ">=3.10"
+authors = [
+    {name = "Ross Patterson",email = "me@rpatterson.net"},
+]
+dependencies = [
+    "Products.CMFCore",
+    "Products.CMFEditions",
+    "Products.CMFPlone",
+    "Products.GenericSetup",
+    "Products.PluggableAuthService",
+    "Zope",
+    "plone.base",
+    "plone.uuid",
+    "zodbupdate",
+]
+keywords = [
+    "Zope",
+    "CMF",
+    "Plone",
+    "GenericSetup",
+    "upgrade",
+]
+
+[project.scripts]
+upgrade-portals = "collective.upgrade.run:main"
+
+[project.entry-points."plone.autoinclude.plugin"]
+target = "plone"
+
+[project.optional-dependencies]
+test = [
+    "Products.PlonePAS",
+    "plone.app.caching",
+    "plone.app.contenttypes",
+    "plone.app.robotframework",
+    "plone.app.testing",
+    "plone.registry",
+    "plone.testing",
+    "plonetheme.barceloneta",
+    "robotsuite",
+]
+steps = ["experimental.broken"]
+
+[project.urls]
+Source = "https://github.com/collective/collective.upgrade"
+Issues = "https://github.com/collective/collective.upgrade/issues"
+Changelog = "https://github.com/collective/collective.upgrade/blob/master/CHANGES.rst"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "CHANGES.rst"]}
+# END-MARKER-MANUAL-CONFIG
+
 [tool.towncrier]
 directory = "news/"
 filename = "CHANGES.rst"
