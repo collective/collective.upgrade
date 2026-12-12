@@ -4,7 +4,42 @@
 [build-system]
 requires = ["setuptools>=68.2,<83", "wheel"]
 
+[tool.towncrier]
+directory = "news/"
+filename = "CHANGES.rst"
+title_format = "{version} ({project_date})"
+underlines = ["-", ""]
+issue_format = "`#{issue} <https://github.com/collective/collective.upgrade/issues/{issue}>`_"
 
+[[tool.towncrier.type]]
+directory = "breaking"
+name = "Breaking changes:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "feature"
+name = "New features:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "bugfix"
+name = "Bug fixes:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "internal"
+name = "Internal:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "documentation"
+name = "Documentation:"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "tests"
+name = "Tests:"
+showcontent = true
 
 ##
 # Add extra configuration options in .meta.toml:
@@ -26,7 +61,7 @@ profile = "plone"
 ##
 
 [tool.black]
-target-version = ["py310"]
+target-version = ["py311"]
 
 ##
 # Add extra configuration options in .meta.toml:
@@ -96,6 +131,11 @@ ignore-packages = ['experimental.broken', 'plone.app.caching', 'plonetheme.barce
 #    "gitpython = ['git']",
 #    "pygithub = ['github']",
 #  ]
+#
+# The Zope and Plone mappings above are included by default. For a package
+# used outside the Zope world they are noise, and can be turned off with:
+#  [pyproject]
+#  plone_mappings = false
 ##
 
 [tool.check-manifest]
@@ -132,35 +172,3 @@ ignore = [
 #  _your own configuration lines_
 #  """
 ##
-
-[tool.towncrier]
-filename = "CHANGES.rst"
-directory = "news/"
-title_format = "{version} ({project_date})"
-underlines = ["-", ""]
-issue_format = "`#{issue} <https://github.com/collective/collective.upgrade/issues/{issue}>`_"
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking changes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "New features:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bug fixes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation:"
-showcontent = true
