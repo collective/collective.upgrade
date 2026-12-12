@@ -18,16 +18,16 @@ classifiers = [
     "Framework :: Plone :: 6.2",
     "Framework :: Plone :: Addon",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 license = "GPL-2.0-only"
 dynamic = ["readme"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [
     {name = "Ross Patterson",email = "me@rpatterson.net"},
 ]
